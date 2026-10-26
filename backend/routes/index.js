@@ -13,16 +13,23 @@ const upload = multer({
     fileSize: 10 * 1024 * 1024 // 10MB limit
   },
   fileFilter: (req, file, cb) => {
-    if (file.mimetype.startsWith('image/')) {
+    // PDFKit only decodes PNG/JPEG — reject other image types at upload
+    // so stored logos never break PDF generation.
+    if (file.mimetype === 'image/png' || file.mimetype === 'image/jpeg') {
       cb(null, true);
     } else {
-      cb(new Error('Only image files are allowed'), false);
+      cb(new Error('Only PNG or JPEG logos are allowed'), false);
     }
   }
 });
 
+// Map multer/file-filter rejections to 400 instead of the generic 500 path
+const handleLogoUpload = (req, res, next) =>
+  upload.single('logo')(req, res, (err) =>
+    err ? res.status(400).json({ error: err.message }) : next());
+
 // Invoice Routes
-router.post('/invoices', upload.single('logo'), async (req, res) => {
+router.post('/invoices', handleLogoUpload, async (req, res) => {
   try {
     const { client_id, items } = req.body;
 

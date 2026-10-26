@@ -31,7 +31,7 @@ Run from `backend/`:
 Invariants enforced by the hardening checks (do not break these):
 - `backend/server.js`: `GET /health` registered before `authenticateToken` middleware, which is registered before `app.use('/', routes)`. No legacy `requireAuth()` must remain.
 - `backend/middleware/auth.js`: uses `@clerk/express` `requireAuth` for authentication.
-- `backend/routes/index.js`: exposes `GET /services` and `POST /services`, filters all queries by `user_id` from `req.auth?.userId`.
+- `backend/routes/index.js`: exposes `GET /services` and `POST /services`, filters all queries by `user_id` from `getAuth(req).userId` (clerk-express 1.7.x uses `req.auth()` as a function — `req.auth.userId` property access is deprecated).
 - `frontend/src/App.tsx`: keeps `ClerkTokenSync` component calling `setTokenGetter` and rendering `<ClerkTokenSync />`.
 - `frontend/src/lib/axios.ts`: uses `setTokenGetter`/`tokenGetter` pattern for auth (no localStorage).
 - `frontend/.env.example` and `backend/.env.example` must exist.
@@ -46,7 +46,7 @@ Vendored at `frontend/tools/oxlint/anti-slop/` (15 rules, all at `"error"`). Con
 ## Environment
 
 - `frontend/.env` — `VITE_CLERK_PUBLISHABLE_KEY`, `VITE_API_URL` (defaults to `http://localhost:9000`). Examples in `frontend/.env.example`.
-- `backend/.env` — `PORT=9000`, `CLERK_SECRET_KEY`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_KEY`. Examples in `backend/.env.example`.
+- `backend/.env` — `PORT=9000`, `CLERK_SECRET_KEY`, `CLERK_PUBLISHABLE_KEY`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_KEY`. Examples in `backend/.env.example`.
 - Supabase migrations live in `supabase/migrations/` (0001–0003). `supabase/backfill_user_id.sql` is a manual one-off script — never auto-applied. Migration 0003 creates the `invoices` Storage bucket for logo uploads.
 
 ## Deployment
