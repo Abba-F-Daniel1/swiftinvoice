@@ -15,17 +15,18 @@ This project deploys cleanly as:
 ## Frontend (Vercel)
 
 1. Import this repository in Vercel.
-2. Build settings:
+2. Set **Root Directory** to `frontend`.
+3. Build settings (provided by `frontend/vercel.json`):
    - Framework preset: Vite
    - Install command: `npm ci --include=dev --no-audit --no-fund`
    - Build command: `vite build`
    - Output directory: `dist`
-3. Set environment variables:
+4. Set environment variables:
    - `VITE_CLERK_PUBLISHABLE_KEY`
    - `VITE_API_URL` (your backend URL)
-4. Deploy.
+5. Deploy.
 
-`vercel.json` is included for SPA route rewrites and build configuration.
+`frontend/vercel.json` is included for SPA route rewrites and build configuration.
 
 ## Backend (Render)
 
@@ -52,12 +53,12 @@ If a Render deploy log shows `Missing script: "build"`, your service is likely u
 
 ## Local smoke test before production
 
-1. Root frontend env: copy `.env.example` to `.env`
+1. Frontend env: copy `frontend/.env.example` to `frontend/.env`
 2. Backend env: copy `backend/.env.example` to `backend/.env`
 3. Start backend:
    - `cd backend && npm install && npm start`
 4. Start frontend:
-   - `npm install && npm run dev`
+   - `cd frontend && npm install && npm run dev`
 5. Verify:
    - `GET /health` returns `{ "status": "ok" }`
    - Sign in works

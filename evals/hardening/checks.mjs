@@ -22,17 +22,17 @@ export function evaluateHardening() {
   const server = readFile('backend/server.js');
   const routes = readFile('backend/routes/index.js');
   const clerk = readFile('backend/config/clerk.js');
-  const app = readFile('src/App.tsx');
-  const axiosTs = readFile('src/lib/axios.ts');
-  const apiJs = readFile('src/api.js');
+  const app = readFile('frontend/src/App.tsx');
+  const axiosTs = readFile('frontend/src/lib/axios.ts');
+  const apiJs = readFile('frontend/src/api.js');
   const ignore = readFile('.gitignore');
-  const hasFrontendEnvExample = fileExists('.env.example');
+  const hasFrontendEnvExample = fileExists('frontend/.env.example');
   const hasBackendEnvExample = fileExists('backend/.env.example');
-  const hasVercelConfig = fileExists('vercel.json');
+  const hasVercelConfig = fileExists('frontend/vercel.json');
   const hasRenderConfig = fileExists('render.yaml');
   const deploymentDoc = readFile('docs/deployment.md');
   const backendPackage = JSON.parse(readFile('backend/package.json'));
-  const vercelConfig = hasVercelConfig ? readFile('vercel.json') : '';
+  const vercelConfig = hasVercelConfig ? readFile('frontend/vercel.json') : '';
   const renderConfig = hasRenderConfig ? readFile('render.yaml') : '';
 
   const authIndex = server.indexOf("app.use(authenticateToken)");
@@ -72,15 +72,20 @@ export function evaluateHardening() {
     buildCheck(
       'frontend_token_sync_component_exists',
       app.includes('function ClerkTokenSync()') &&
-      app.includes('localStorage.setItem("token", token)') &&
-      app.includes('<ClerkTokenSync />'),
-      'src/App.tsx must keep Clerk token synchronization in place.'
+      app.includes('setTokenGetter') &&
+      app.includes('<ClerkTokenSync />') &&
+      !app.includes('localStorage.setItem("token"'),
+      'src/App.tsx must keep ClerkTokenSync wiring setTokenGetter in place (no localStorage token cache).'
     ),
     buildCheck(
-      'axios_interceptor_supports_token_keys',
-      axiosTs.includes("localStorage.getItem('token') || localStorage.getItem('clerkToken')") &&
-      apiJs.includes("localStorage.getItem('token') || localStorage.getItem('clerkToken')"),
-      'src/lib/axios.ts and src/api.js must support token and clerkToken fallback.'
+      'axios_uses_token_getter',
+      axiosTs.includes('setTokenGetter') &&
+      axiosTs.includes('tokenGetter') &&
+      apiJs.includes('setTokenGetter') &&
+      apiJs.includes('tokenGetter') &&
+      !axiosTs.includes('localStorage.getItem') &&
+      !apiJs.includes('localStorage.getItem'),
+      'src/lib/axios.ts and src/api.js must use the setTokenGetter/tokenGetter pattern (no localStorage token reads).'
     ),
     buildCheck(
       'gitignore_protects_env_files',

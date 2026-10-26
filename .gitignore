@@ -12,6 +12,7 @@ dist
 dist-ssr
 *.tsbuildinfo
 *.local
+.vite
 .env
 .env.*
 backend/.env
@@ -28,3 +29,9 @@ backend/.env
 *.njsproj
 *.sln
 *.sw?
+
+# Supabase cluster backups contain auth secrets — never commit
+db_cluster-*.backup
+
+# One-off production restore dump — contains real row data
+supabase/restore_to_new_project.sql

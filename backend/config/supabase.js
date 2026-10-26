@@ -2,7 +2,7 @@ require('dotenv').config();
 const { createClient } = require('@supabase/supabase-js');
 
 const supabaseUrl = process.env.SUPABASE_URL;
-const supabaseKey = process.env.SUPABASE_ANON_KEY;
+const supabaseKey = process.env.SUPABASE_SERVICE_KEY;
 
 if (!supabaseUrl || !supabaseKey) {
   console.error('Supabase Configuration:', {
@@ -12,10 +12,11 @@ if (!supabaseUrl || !supabaseKey) {
   throw new Error('Missing Supabase credentials in environment variables');
 }
 
+// Service role key bypasses RLS; Clerk auth middleware is the security boundary.
 const supabase = createClient(supabaseUrl, supabaseKey, {
   auth: {
-    autoRefreshToken: true,
-    persistSession: true
+    autoRefreshToken: false,
+    persistSession: false
   }
 });
 
