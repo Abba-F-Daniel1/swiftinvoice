@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import {
   FileText,
-  CreditCard,
   Bell,
   BarChart,
   Users,
@@ -52,9 +51,9 @@ const Home = () => {
       gradient: "from-green-500 to-teal-500",
     },
     {
-      title: "Payment Processing",
-      description: "Incorporate secure, integrated payment gateways to manage transactions directly from your invoices.",
-      icon: CreditCard,
+      title: "PDF Export",
+      description: "Generate invoices as PDF files that are easy to download, print and share.",
+      icon: FileText,
       gradient: "from-indigo-500 to-purple-500",
     },
     {

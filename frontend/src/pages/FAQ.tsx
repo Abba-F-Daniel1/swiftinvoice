@@ -14,7 +14,7 @@ const faqItems = [
   {
     question: "How does SwiftInvoice help freelancers?",
     answer:
-      "SwiftInvoice allows freelancers to quickly generate polished invoices with customizable templates. It also provides features like client management, task tracking, and integrated payment options to save time and maintain professionalism."
+      "SwiftInvoice allows freelancers to quickly generate polished invoices with customizable templates. It also provides features like client management and invoice status tracking to save time and maintain professionalism."
   },
   {
     question: "Can I upload my company logo to customize invoices?",
@@ -35,17 +35,6 @@ const faqItems = [
     question: "Can I track payments through SwiftInvoice?",
     answer:
       "Yes, SwiftInvoice provides payment tracking features, allowing you to monitor invoice statuses and confirm when payments are received."
-  },
-  {
-    question: "Does SwiftInvoice support multiple currencies?",
-    answer:
-      "Yes, SwiftInvoice supports multiple currencies, making it ideal for freelancers and businesses working with international clients."
-  },
-  
-  {
-    question: "Can I integrate SwiftInvoice with other tools?",
-    answer:
-      "SwiftInvoice is designed to integrate with popular tools and services, such as payment gateways, to enhance your invoicing process."
   },
   {
     question: "How do I get started with SwiftInvoice?",

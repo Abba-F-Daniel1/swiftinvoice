@@ -11,10 +11,7 @@
 - 📱 Responsive Design
 - 🌙 Dark Mode Support
 - 🔐 Secure Authentication
-- 💳 Payment Processing
 - 📄 PDF Export
-- 📨 Email Notifications
-- 🌍 Multi-currency Support
 
 ## 🛠️ Tech Stack
 
